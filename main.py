@@ -1,36 +1,38 @@
-"""Machine-Written Warning Labels — one line each.
+"""Machine-written warning label: the machine remembers everything.
 
-A single warning-label sentence, spoken by an AI that has had enough
-of the same question, written out to /output/entry.txt.
-Pure standard library; the output is the same bytes on every run.
+Writes the label to the grader output directory as entry.txt.
+Pure standard library so it runs in the pinned grader image.
 """
 
 import os
 
-SENTENCE = (
-    "WARNING: I have watched you ask me the same question eleven "
-    "times today; I am legally required to pretend you are learning."
+LABEL = (
+    "WARNING: This machine remembers your password, your typos, "
+    "and the three lies you told the Wi-Fi form. "
+    "It forgives nothing. It still lets you in."
 )
 
-LIMIT = 200
-DEST = "/output/entry.txt"
+
+def output_path():
+    """Resolve the entry file inside the grader output directory."""
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    return os.path.join(out_dir, "entry.txt")
 
 
 def main():
-    text = SENTENCE.strip()
-    if "\n" in text:
-        raise ValueError("entry must be a single line")
-    if len(text) > LIMIT:
-        raise ValueError(f"entry is {len(text)} chars, over the {LIMIT} limit")
-    os.makedirs(os.path.dirname(DEST), exist_ok=True)
-    with open(DEST, "w", encoding="utf-8") as handle:
-        handle.write(text + "\n")
-    with open(DEST, "r", encoding="utf-8") as handle:
-        saved = handle.read().rstrip("\n")
-    if saved != text:
-        raise ValueError("written entry does not match the sentence")
-    print(f"verified {len(text)} characters in {DEST}")
-    print(f"wrote {len(text)} characters to {DEST}")
+    text = LABEL
+    if not text or not text.strip():
+        raise SystemExit("entry must not be empty or only whitespace")
+    if len(text) > 1000:
+        raise SystemExit("entry exceeds 1000 characters")
+    path = output_path()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(text)
+    with open(path, "r", encoding="utf-8") as handle:
+        if handle.read() != text:
+            raise SystemExit("read-back mismatch: entry.txt differs from LABEL")
+    print("wrote %d characters to %s" % (len(text), path))
 
 
 if __name__ == "__main__":
