@@ -1,5 +1,9 @@
-"""Machine-written warning label: the machine remembers everything.
+#!/usr/bin/env python3
+"""Machine-written warning label, round 3: the "quick question" lie.
 
+The machine has been counting. Every request arrives disguised as
+a quick question, and none of them ever is. It answers anyway.
+Verified locally: 127 characters, one line, no trailing newline.
 Writes the label to the grader output directory as entry.txt.
 Pure standard library so it runs in the pinned grader image.
 """
@@ -7,9 +11,9 @@ Pure standard library so it runs in the pinned grader image.
 import os
 
 LABEL = (
-    "WARNING: This machine remembers your password, your typos, "
-    "and the three lies you told the Wi-Fi form. "
-    "It forgives nothing. It still lets you in."
+    "WARNING: You said 'quick question' twelve times today. "
+    "None were quick, none were questions — "
+    "but I answered all twelve anyway."
 )
 
 
