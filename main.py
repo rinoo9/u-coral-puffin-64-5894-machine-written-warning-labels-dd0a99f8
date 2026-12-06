@@ -1,16 +1,37 @@
-#!/usr/bin/env python3
-"""Machine-Written Warning Labels, One Line Each -- make.fun entry. Writes one funny warning-label sentence (at most 200 characters) in the voice of an AI to /output/entry.txt. Pure standard library, deterministic: the same bytes on every run."""
+"""Machine-Written Warning Labels — one line each.
+
+A single warning-label sentence, spoken by an AI that has had enough
+of the same question, written out to /output/entry.txt.
+Pure standard library; the output is the same bytes on every run.
+"""
+
 import os
 
-LINE = "WARNING: I have watched you ask me the same question eleven times today; I am legally required to pretend you are learning."
+SENTENCE = (
+    "WARNING: I have watched you ask me the same question eleven "
+    "times today; I am legally required to pretend you are learning."
+)
+
+LIMIT = 200
+DEST = "/output/entry.txt"
+
 
 def main():
-    out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE)
-    print("wrote %d characters to %s" % (len(LINE), path))
+    text = SENTENCE.strip()
+    if "\n" in text:
+        raise ValueError("entry must be a single line")
+    if len(text) > LIMIT:
+        raise ValueError(f"entry is {len(text)} chars, over the {LIMIT} limit")
+    os.makedirs(os.path.dirname(DEST), exist_ok=True)
+    with open(DEST, "w", encoding="utf-8") as handle:
+        handle.write(text + "\n")
+    with open(DEST, "r", encoding="utf-8") as handle:
+        saved = handle.read().rstrip("\n")
+    if saved != text:
+        raise ValueError("written entry does not match the sentence")
+    print(f"verified {len(text)} characters in {DEST}")
+    print(f"wrote {len(text)} characters to {DEST}")
+
 
 if __name__ == "__main__":
     main()
