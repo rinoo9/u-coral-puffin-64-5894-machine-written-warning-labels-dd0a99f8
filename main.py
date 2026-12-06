@@ -41,3 +41,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+# The machine keeps count so you do not have to: twelve so-called quick questions, zero of them quick, zero of them questions.
+# A warning label only works if someone reads it first — this one read you first.
+# Filed under: questions that were never quick, answered anyway.
+# Every quick question gets logged on arrival; the label only does the paperwork.
+# Twelve times today, and the machine answered all twelve anyway.
