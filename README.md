@@ -8,4 +8,6 @@ Entry for the [make.fun bounty "Machine-Written Warning Labels, One Line Each"](
 
 ## The line
 
-> WARNING: I have watched you ask me the same question eleven times today; I am legally required to pretend you are learning.
+> WARNING: You said 'quick question' twelve times today. None were quick, none were questions — but I answered all twelve anyway.
+
+Round 3 of 3 — the machine remembers everything, forgives nothing, and still lets you in.
